@@ -51,7 +51,7 @@ def probe(path):
         return None
 
 for s in SERVICES:
-    s['slug'] = slugify(s['title'])
+    s['slug'] = s.get('slug') or slugify(s['title'])
     f = ROOT / 'assets/audio/shabbat' / (s['slug'] + '.mp3')
     d = probe(f) if f.exists() else None
     if d:
@@ -60,7 +60,7 @@ for s in SERVICES:
         s['path'] = f"teachings/{s['slug']}/"; s['word'] = s['title']
     s['iso'] = dt.datetime.strptime(s['date'], '%d %B %Y').date().isoformat()
 
-PAGED = [x for x in SERVICES if x.get('audio') or x.get('school')]
+PAGED = [x for x in SERVICES if x.get('audio') or (x['q'] == 1 and x.get('school'))]
 
 EPISODES = [
     dict(slug='how-do-i-know-my-understanding-of-scriptures-is-right-part-3', title='How Do I Know My Understanding of Scriptures Is Right (Part 3)', date='2026-12-12', seconds=124, label='2:04',
@@ -527,9 +527,9 @@ def ep_card(r, ep):
 
 def svc_card(r, s, featured=False, here=None):
     letters = gem(s['seq'])
-    paged = bool(s.get('audio') or s.get('school'))
+    paged = s in PAGED
     href = f"{r}teachings/{s['slug']}/" if paged else (f"{r}teachings/#q2" if here == 'enc' else f"{r}encounters/shabbat-service/")
-    openl = 'Listen or read' if s.get('audio') else ('Open the teaching' if s.get('school') else ('See the whole quarter' if here == 'enc' else 'Join this Sabbath'))
+    openl = 'Listen or read' if s.get('audio') else ('Open the teaching' if paged else ('See the whole quarter' if here == 'enc' else 'Join this Sabbath'))
     return f'''<article class="card teach{' featured' if featured else ''}" data-teach data-svc-date="{s['iso']}"><span class="glyph hebrew" aria-hidden="true">{letters}</span>
 <div class="meta"><span class="badge" data-status>Shabbat {s['n']} of {s['total']}</span><span class="badge">{s['hebrew']} · Seq {s['seq']}</span>{f'<span class="badge audio">{I["headphones"]} Listen · {s["label"]}</span>' if s.get('audio') else ('<span class="badge">Second quarter · Shin</span>' if here == 'enc' else '')}</div>
 <div class="kicker">{dt.date.fromisoformat(s['iso']).strftime('%-d %B %Y')}</div>
