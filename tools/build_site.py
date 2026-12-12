@@ -30,6 +30,10 @@ GIVING = dict(name='Country Ministries International', bank='Guaranty Trust Bank
                         ('British Pound', '£', 'GBP', '3001282816'), ('Euro', '€', 'EUR', '3001282799')])
 LOGO = json.loads((ROOT / 'tools/logo_parts.json').read_text())
 SERVICES = json.loads((ROOT / 'content/shabbat-services-5787-q1.json').read_text())
+_Q2 = json.loads((ROOT / 'content/shabbat-services-5787-q2.json').read_text())
+for _s in SERVICES: _s['q'] = 1; _s['total'] = 13
+for _s in _Q2: _s['q'] = 2; _s['total'] = 17
+SERVICES = SERVICES + _Q2
 e = html.escape
 
 def slugify(t):
@@ -55,6 +59,8 @@ for s in SERVICES:
         s['seconds'] = int(round(d)); s['label'] = hms(d)
         s['path'] = f"teachings/{s['slug']}/"; s['word'] = s['title']
     s['iso'] = dt.datetime.strptime(s['date'], '%d %B %Y').date().isoformat()
+
+PAGED = [x for x in SERVICES if x.get('audio') or x.get('school')]
 
 EPISODES = [
     dict(slug='how-do-i-know-my-understanding-of-scriptures-is-right-part-3', title='How Do I Know My Understanding of Scriptures Is Right (Part 3)', date='2026-12-12', seconds=124, label='2:04',
@@ -519,13 +525,16 @@ def ep_card(r, ep):
 <div class="kicker">{ep['pretty']} <span class="badge latest" data-today-flag="{ep['slug']}" hidden>Today</span></div>
 <h3><a class="card-link" href="{r}{ep['path']}">{e(ep['title'])}</a></h3><p>{e(ep['blurb'])}</p>{player(r, ep)}</article>'''
 
-def svc_card(r, s, featured=False):
+def svc_card(r, s, featured=False, here=None):
     letters = gem(s['seq'])
+    paged = bool(s.get('audio') or s.get('school'))
+    href = f"{r}teachings/{s['slug']}/" if paged else (f"{r}teachings/#q2" if here == 'enc' else f"{r}encounters/shabbat-service/")
+    openl = 'Listen or read' if s.get('audio') else ('Open the teaching' if s.get('school') else ('See the whole quarter' if here == 'enc' else 'Join this Sabbath'))
     return f'''<article class="card teach{' featured' if featured else ''}" data-teach data-svc-date="{s['iso']}"><span class="glyph hebrew" aria-hidden="true">{letters}</span>
-<div class="meta"><span class="badge" data-status>Shabbat {s['n']} of 13</span><span class="badge">{s['hebrew']} · Seq {s['seq']}</span>{f'<span class="badge audio">{I["headphones"]} Listen · {s["label"]}</span>' if s.get('audio') else ''}</div>
+<div class="meta"><span class="badge" data-status>Shabbat {s['n']} of {s['total']}</span><span class="badge">{s['hebrew']} · Seq {s['seq']}</span>{f'<span class="badge audio">{I["headphones"]} Listen · {s["label"]}</span>' if s.get('audio') else ('<span class="badge">Second quarter · Shin</span>' if here == 'enc' else '')}</div>
 <div class="kicker">{dt.date.fromisoformat(s['iso']).strftime('%-d %B %Y')}</div>
-<h3><a class="card-link" href="{r}teachings/{s['slug']}/">{e(s['title'])}</a></h3><div class="focus">{e(s['focus'])}</div>
-<div class="open"><span>{'Listen or read' if s.get('audio') else 'Open the teaching'}</span><span class="circle">{I['arrow']}</span></div></article>'''
+<h3><a class="card-link" href="{href}">{e(s['title'])}</a></h3><div class="focus">{e(s['focus'])}</div>
+<div class="open"><span>{openl}</span><span class="circle">{I['arrow']}</span></div></article>'''
 
 def svc_player(r, s):
     if not s.get('audio'):
@@ -658,7 +667,7 @@ def home(r):
 <div class="grid g3 reveal-stagger">{enc}</div></div></section>
 
 <section class="section"><div class="container">
-<div class="section-head reveal"><div><div class="eyebrow">Shabbat teachings · First quarter 5787</div><h2>Celebrating <em>the Son.</em></h2><p class="lead">Thirteen Sabbaths moving through the person and work of Christ — from His place before all things to the promise of His return. Read them, or listen to the full services on the go.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="button ghost" href="{r}teachings/#shabbat">{I['headphones']} Listen to the services</a><a class="textlink" href="{r}teachings/">The full library <span class="arr">→</span></a></div></div>
+<div class="section-head reveal"><div><div class="eyebrow">Shabbat teachings · 5787</div><h2>Celebrating <em>the Son.</em></h2><p class="lead">The first quarter moved through the person and work of Christ — from His place before all things to the promise of His return, and all thirteen are there to read and to hear. The second is under way: the communion of the Holy Spirit, who forms us in the Son and brings us to the Father.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="button ghost" href="{r}teachings/#shabbat">{I['headphones']} Listen to the services</a><a class="textlink" href="{r}teachings/">The full library <span class="arr">→</span></a></div></div>
 <div class="teach-grid reveal-stagger">{''.join(svc_card(r, s, i == 0) for i, s in enumerate(feat))}</div></div></section>
 
 <section class="section tight"><div class="container grid g2">
@@ -763,7 +772,7 @@ def about(r):
 
 <section class="section tight" id="declaration"><div class="container"><div class="summons reveal"><div class="kicker">The CMI core declaration</div>
 <p>Yeshua is Salvation. His life is our life, His finished work is our standing, His Spirit is our indwelling witness and power, and His present Lordship is the government under which we live. We are marked before we are armed, formed before we speak, and restrained before we wield an edge. Christ is the centre. Scripture is the witness. The Spirit glorifies the Son. The Son honours the Father. The Country belongs to the Father.</p></div></div></section>
-{next_steps(r, [('ministries/', 'The four streams', 'See how one river becomes four ministries.'), ('encounters/', 'Weekly encounters', 'Wednesday, Thursday and Shabbat.'), ('teachings/', 'Shabbat teachings', 'Thirteen Sabbaths celebrating the Son.')])}'''
+{next_steps(r, [('ministries/', 'The four streams', 'See how one river becomes four ministries.'), ('encounters/', 'Weekly encounters', 'Wednesday, Thursday and Shabbat.'), ('teachings/', 'Shabbat teachings', 'Every Sabbath celebrating the Son.')])}'''
 
 def next_steps(r, items, title='Where to <em>next.</em>'):
     cards = ''.join(f'<article class="card"><div class="kicker">Next</div><h3><a class="card-link" href="{r}{h}">{t}</a></h3><p>{d}</p><span class="more textlink">Continue <span class="arr">→</span></span></article>' for h, t, d in items)
@@ -817,13 +826,13 @@ def encounter_page(x, idx):
         extra = ''
         if x['key'] == 'sat':
             nxt = [s for s in SERVICES if s['iso'] >= SACRED.isoformat()][:1] or SERVICES[-1:]
-            extra = f'<div class="section-head reveal" style="margin-top:60px"><h2>This <em>Shabbat.</em></h2></div><div class="teach-grid reveal-stagger" style="grid-template-columns:1fr">{svc_card(r, nxt[0], True)}</div>'
+            extra = f'<div class="section-head reveal" style="margin-top:60px"><h2>This <em>Shabbat.</em></h2></div><div class="teach-grid reveal-stagger" style="grid-template-columns:1fr">{svc_card(r, nxt[0], True, 'enc')}</div>'
         return page_hero(r, [('encounters/', 'Encounters'), (None, x['title'])], f"Every {x['day']} · {x['time']} WAT", x['title'], x['intro'],
                          [('#expect', 'What to expect'), ('#join', 'How to join')]) + f'''
 <section class="section tight" id="expect"><div class="container article"><div class="reveal"><h2 style="margin-bottom:24px">What to <em>expect.</em></h2><ol class="steps clean">{exp}</ol>{extra}</div>
 <aside class="aside reveal" id="join"><div class="panel"><div class="letter-big hebrew" aria-hidden="true">{x['letter']}</div><div class="facts small" style="margin-top:14px"><div><span>When</span><b>Every {x['day']} · {x['time']}</b></div><div><span>Sacred time</span><b>{x['heb']}</b></div><div><span>Next</span><b data-next="{x['key']}">Every {x['day']}</b></div><div><span>Bring</span><b>{x['bring']}</b></div></div></div>
 <a class="button wa" href="{x['link']}" target="_blank" rel="noopener">{I['whatsapp']} Join the {x['title']} group</a><button class="button ghost" type="button" data-ics="{x['key']}">{I['cal']} Add to calendar</button></aside></div></section>
-{next_steps(r, [(f"encounters/{o['slug']}/", o['title'], f"Every {o['day']} · {o['time']} WAT") for o in ENCOUNTERS if o is not x] + [('teachings/', 'Shabbat teachings', 'Revisit the Sabbaths of this quarter.')], 'Other <em>encounters.</em>')}'''
+{next_steps(r, [(f"encounters/{o['slug']}/", o['title'], f"Every {o['day']} · {o['time']} WAT") for o in ENCOUNTERS if o is not x] + [('teachings/', 'Shabbat teachings', 'Revisit every Sabbath of the year.')], 'Other <em>encounters.</em>')}'''
     nxt = SACRED + dt.timedelta(days=(({'wed': 2, 'thu': 3, 'sat': 5}[x['key']] - SACRED.weekday()) % 7))
     hh = 18 if x['key'] != 'sat' else 8
     ev = {'@type': 'Event', 'name': f"{x['title']} · Believers Country", 'description': x['intro'], 'url': SITE_URL + f"encounters/{x['slug']}/",
@@ -895,7 +904,7 @@ def shabbat_audio(r):
     rows = ''.join(f'''<article class="card svc-row"><div class="svc-meta"><div class="kicker">Shabbat {x['n']} · {dt.date.fromisoformat(x['iso']).strftime('%-d %B %Y')}</div>
 <h3><a class="card-link" href="{r}teachings/{x['slug']}/">{e(x['title'])}</a></h3><div class="focus">{e(x['focus'])}</div></div>{player(r, x)}</article>''' for x in rec)
     return f'''<section class="section tight" id="shabbat"><div class="container"><div class="section-head reveal"><div><div class="eyebrow">Shabbat services · audio</div><h2>Take the Sabbath <em>with you.</em></h2>
-<p class="lead">Full Shabbat services celebrating the Son. Listen on the way, at work or at rest — each one also opens as a written teaching.</p></div><a class="textlink" href="#all">All thirteen teachings <span class="arr">↑</span></a></div>
+<p class="lead">Full Shabbat services celebrating the Son. Listen on the way, at work or at rest — each one also opens as a written teaching.</p></div><a class="textlink" href="#all">All thirty teachings <span class="arr">↑</span></a></div>
 <div class="grid reveal-stagger">{rows}</div></div></section>'''
 
 def episode_page(ep, idx):
@@ -931,53 +940,85 @@ def latest_teaching(r, shared):
         side = ''
     return f'''<section class="section tight latest-teach" style="padding-top:0" id="latest"><div class="container"><div class="lt-card reveal">
 <div class="lt-text"><div class="lt-tag"><span class="pulse-dot"></span>Latest teaching</div>
-<div class="kicker">Shabbat {s['n']} of 13 · {date}</div><h2>{e(s['title'])}</h2><p class="focus">{e(s['focus'])}</p><p class="muted">{e(s['kicker'])}</p>
+<div class="kicker">Shabbat {s['n']} of {s['total']} · {date}</div><h2>{e(s['title'])}</h2><p class="focus">{e(s['focus'])}</p>{f'<p class="muted">{e(s["kicker"])}</p>' if s.get('kicker') else ''}
 <div class="lt-actions">{read}<a class="chip" href="#all">Follow the whole series ↓</a></div></div>{side}</div></div></section>'''
 
 def teachings(r):
-    latest = [s for s in SERVICES if s['iso'] <= SACRED.isoformat()]
-    feat = latest[-1]['n'] if latest else 1
-    cards = ''.join(svc_card(r, s, s['n'] == feat) for s in SERVICES)
+    due = [s for s in SERVICES if s['iso'] <= SACRED.isoformat()]
+    latest = [s for s in due if s in PAGED]
+    cur = due[-1] if due else SERVICES[0]
+    feat = cur['n'] if cur['q'] == 1 else None
+    q1 = [s for s in SERVICES if s['q'] == 1]; q2 = [s for s in SERVICES if s['q'] == 2]
+    cards1 = ''.join(svc_card(r, s, s['n'] == feat) for s in q1)
+    cards2 = ''.join(svc_card(r, s, s is cur and cur['q'] == 2) for s in q2)
     arc = [('1–3', 'Who the Son is', 'Before all things, made flesh, declared by the Father.'), ('4–7', 'His life among us', 'Testing, teaching, service and shepherding.'),
            ('8–9', 'Cross and empty tomb', 'The Lamb slain, the firstborn from the dead.'), ('10–12', 'His present ministry', 'Enthroned, interceding, joined to His body.'), ('13', 'His appearing', 'Closing the quarter in expectation.')]
     arc_n = [(1, 3), (4, 7), (8, 9), (10, 12), (13, 13)]
-    arc_html = ''.join(f'<div class="{"now" if lo <= feat <= hi else ""}"><b>Shabbat {a}</b><span><i>{b}</i>{c}</span>{"<em class=now-pill>Now</em>" if lo <= feat <= hi else ""}</div>'
+    on1 = lambda lo, hi: cur['q'] == 1 and lo <= int(cur['n']) <= hi
+    arc_html = ''.join(f'<div class="{"now" if on1(lo, hi) else ""}"><b>Shabbat {a}</b><span><i>{b}</i>{c}</span>{"<em class=now-pill>Now</em>" if on1(lo, hi) else ""}</div>'
                        for (a, b, c), (lo, hi) in zip(arc, arc_n))
-    return page_hero(r, [(None, 'Teachings')], 'Shabbat teachings · First quarter of 5787', 'Celebrating <em>the Son.</em>',
-                     'Thirteen Sabbaths moving in a single arc through the person and work of Christ Jesus. The quarter stands under the Tav — the sign, the seal and the mark of ownership — and its one question is whose you are. Every service answers it in the Son.') + f'''
+    arc2 = [('1–4', 'The Spirit given', 'Another Helper, indwelling, adoption and the seal.'), ('5–9', 'The Spirit who forms', 'Fire, fruit, abiding, walking, glory to glory.'),
+            ('10–13', 'The Spirit who teaches', 'Teaching, leading, helping our weakness, witness.'), ('14–17', 'Brought to the Father', 'Access, oneness, fellowship, eternal life.')]
+    arc2_n = [(1, 4), (5, 9), (10, 13), (14, 17)]
+    on2 = lambda lo, hi: cur['q'] == 2 and lo <= int(cur['n']) <= hi
+    arc2_html = ''.join(f'<div class="{"now" if on2(lo, hi) else ""}"><b>Shabbat {a}</b><span><i>{b}</i>{c}</span>{"<em class=now-pill>Now</em>" if on2(lo, hi) else ""}</div>'
+                        for (a, b, c), (lo, hi) in zip(arc2, arc2_n))
+    strip = ''
+    if cur['q'] == 2 and cur not in PAGED:
+        when = 'opens this Sabbath' if cur['n'] == '1' else 'this Sabbath'
+        strip = (f'<section class="section tight" style="padding-top:0"><div class="container"><div class="panel reveal" style="padding:clamp(20px,3vw,30px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><div style="min-width:min(100%,260px)"><div class="kicker">Second quarter · Shin · {when}</div>'
+                 f'<h3 style="margin:8px 0 6px">{e(cur["title"])}</h3><p class="muted" style="margin:0">{e(cur["focus"])} · {dt.date.fromisoformat(cur["iso"]).strftime("%A, %-d %B %Y")} · {cur["hebrew"]} · Sequence {cur["seq"]}</p></div>'
+                 f'<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="button gold" href="{r}encounters/shabbat-service/">Join this Sabbath {I["arrow"]}</a><a class="chip" href="#q2">See the quarter ↓</a></div></div></div></section>')
+    q1state = 'complete' if cur['q'] == 2 else 'now running'
+    q2state = 'now running' if cur['q'] == 2 else 'opens 12 December'
+    qjs = ('<script>(function(){var q=document.getElementById("teach-q");if(!q)return;var g=[].slice.call(document.querySelectorAll("[data-qgroup]")),h=[].slice.call(document.querySelectorAll("[data-qgroup-head]"));'
+           'function sync(){g.forEach(function(x,i){var on=[].slice.call(x.querySelectorAll("[data-teach]")).some(function(c){return !c.hidden});x.hidden=!on;if(h[i])h[i].hidden=!on})}'
+           'function later(){setTimeout(sync,0)}q.addEventListener("input",later);[].slice.call(document.querySelectorAll("[data-filter]")).forEach(function(c){c.addEventListener("click",later)});later()})();</script>')
+    return page_hero(r, [(None, 'Teachings')], 'Shabbat teachings · 5787', 'Celebrating <em>the Son.</em>',
+                     'Thirty Sabbaths across two quarters of 5787. The first moved under the Tav — the sign, the seal and the mark of ownership — through the person and work of Christ Jesus. The second moves under the Shin, the fire: the communion of the Holy Spirit, who forms us in the Son and brings us to the Father.') + f'''
 {latest_teaching(r, latest)}
-<section class="section tight" style="padding-top:0"><div class="container"><div class="arc-bar reveal-stagger">{arc_html}</div></div></section>
+{strip}
+<section class="section tight" style="padding-top:0"><div class="container"><div class="eyebrow">First quarter · Tav · {q1state}</div><div class="arc-bar reveal-stagger">{arc_html}</div><div class="eyebrow" style="margin-top:38px">Second quarter · Shin · {q2state}</div><div class="arc-bar arc-4 reveal-stagger">{arc2_html}</div></div></section>
 <section class="section tight" id="all"><div class="container">
 <div class="filters reveal"><label class="sr-only" for="teach-q">Search teachings</label><input id="teach-q" type="search" placeholder="Search a title, theme or scripture…" data-teach-search>
-<button class="chip" type="button" data-filter="all" aria-pressed="true">All 13</button><button class="chip" type="button" data-filter="shared" aria-pressed="false">Shared</button><button class="chip" type="button" data-filter="upcoming" aria-pressed="false">Coming</button></div>
-<div class="teach-grid reveal-stagger">{cards}</div><p class="empty" data-empty hidden>No teaching matches that search.</p></div></section>
+<button class="chip" type="button" data-filter="all" aria-pressed="true">All 30</button><button class="chip" type="button" data-filter="shared" aria-pressed="false">Shared</button><button class="chip" type="button" data-filter="upcoming" aria-pressed="false">Coming</button><a class="chip" href="#q1">Tav · Q1</a><a class="chip" href="#q2">Shin · Q2</a></div>
+<div class="section-head reveal" id="q1" data-qgroup-head style="margin-bottom:30px"><div><div class="eyebrow">First quarter · Tav · {q1state}</div><h2>The Son, Sabbath by <em>Sabbath.</em></h2><p class="lead">Thirteen Sabbaths, 1 Tishrei to 25 Kislev · Sequences 1–90. Every one of them is here to read and to hear.</p></div></div>
+<div class="teach-grid reveal-stagger" data-qgroup>{cards1}</div>
+<div class="section-head reveal" id="q2" data-qgroup-head style="margin-bottom:30px"><div><div class="eyebrow">Second quarter · Shin · {q2state}</div><h2>The communion of the <em>Holy Spirit.</em></h2><p class="lead">Seventeen Sabbaths, 2 Tevet to 25 Adar II · Sequences 91–208. Brought to the Father, formed by the Spirit, living in the Son — Ephesians 2:18. Each teaching opens here after its Sabbath has been kept.</p></div></div>
+<div class="teach-grid reveal-stagger" data-qgroup>{cards2}</div><p class="empty" data-empty hidden>No teaching matches that search.</p></div></section>
+{qjs}
 {shabbat_audio(r)}
 {next_steps(r, [('encounters/shabbat-service/', 'Join Shabbat', 'Saturdays at 8:00 AM WAT.'), ('listen/2-minutes/', '2 Minutes Podcast', 'A short word for every day.'), ('year-5787/', 'The Year 5787', 'Tav, Shin, Pe, Zayin.')])}'''
 
 def teaching_page(s, idx):
     def body(r):
-        prev = SERVICES[idx - 1] if idx > 0 else None
-        nxt = SERVICES[idx + 1] if idx + 1 < len(SERVICES) else None
-        school = ''.join(f'<h3><span class="rn">{x["n"]}.</span>{e(x["title"])}</h3><p>{e(x["text"])}</p>' for x in s['school'])
-        theme = ''.join(f'<p>{e(p)}</p>' for p in s['theme'])
-        pager = '<div class="pager">' + (f'<a class="card" href="{r}teachings/{prev["slug"]}/"><div class="kicker">← Shabbat {prev["n"]}</div><h3>{e(prev["title"])}</h3></a>' if prev else '<span></span>') + (f'<a class="card next" href="{r}teachings/{nxt["slug"]}/"><div class="kicker">Shabbat {nxt["n"]} →</div><h3>{e(nxt["title"])}</h3></a>' if nxt else '<span></span>') + '</div>'
+        prev = PAGED[idx - 1] if idx > 0 else None
+        nxt = PAGED[idx + 1] if idx + 1 < len(PAGED) else None
+        full = bool(s.get('school'))
+        school = ''.join(f'<h3><span class="rn">{x["n"]}.</span>{e(x["title"])}</h3><p>{e(x["text"])}</p>' for x in s['school']) if full else ''
+        theme = ''.join(f'<p>{e(p)}</p>' for p in s['theme']) if full else ''
+        pager = '<div class="pager">' + (f'<a class="card" href="{r}teachings/{prev["slug"]}/"><div class="kicker">← Shabbat {prev["n"]}{" · Q" + str(prev["q"])}</div><h3>{e(prev["title"])}</h3></a>' if prev else '<span></span>') + (f'<a class="card next" href="{r}teachings/{nxt["slug"]}/"><div class="kicker">Shabbat {nxt["n"]}{" · Q" + str(nxt["q"])} →</div><h3>{e(nxt["title"])}</h3></a>' if nxt else '<span></span>') + '</div>'
         date = dt.date.fromisoformat(s['iso']).strftime('%A, %-d %B %Y')
-        return page_hero(r, [('teachings/', 'Teachings'), (None, f"Shabbat {s['n']}")], f"Shabbat service {s['n']} of 13 · {s['hebrew']} 5787 · Sequence {s['seq']}", e(s['title']), e(s['kicker']),
-                         ([('#listen', 'Listen')] if s.get('audio') else []) + [('#theme', 'The theme'), ('#school', 'School of Scriptures'), ('#table', 'The Table'), ('#summons', 'The summons')], side=False) + f'''
-<section class="section tight" style="padding-top:0"><div class="container article">
-<div class="prose reveal">
-{svc_player(r, s)}
-<p class="pull">{e(s['implication'])}</p>
+        if full:
+            body_text = (f'''<p class="pull">{e(s['implication'])}</p>
 <h2 id="theme">The <em>theme.</em></h2>{theme}
 <h2 id="school">The School of <em>Scriptures.</em></h2>{school}
 <h2 id="table">The <em>Table.</em></h2><div class="table-elements"><div><b>At the breaking of the bread</b>{e(s['bread'])}</div><div><b>At the cup</b>{e(s['cup'])}</div></div>
-<div class="summons" id="summons" style="margin-top:40px"><div class="kicker">The summons for the new week</div><p>{e(s['summons'])}</p></div>
+<div class="summons" id="summons" style="margin-top:40px"><div class="kicker">The summons for the new week</div><p>{e(s['summons'])}</p></div>''')
+        else:
+            body_text = (f'<p class="pull">{e(s["focus"])}</p><p>This is the full Shabbat service, as it was kept. The written teaching for this Sabbath will follow; until then, listen above and read the Word in Gold alongside it.</p>')
+        return page_hero(r, [('teachings/', 'Teachings'), (None, f"Shabbat {s['n']}")], f"Shabbat service {s['n']} of {s['total']} · {s['hebrew']} 5787 · Sequence {s['seq']}", e(s['title']), e(s.get('kicker') or s['focus']),
+                         ([('#listen', 'Listen')] if s.get('audio') else []) + ([('#theme', 'The theme'), ('#school', 'School of Scriptures'), ('#table', 'The Table'), ('#summons', 'The summons')] if full else []), side=False) + f'''
+<section class="section tight" style="padding-top:0"><div class="container article">
+<div class="prose reveal">
+{svc_player(r, s)}
+{body_text}
 {pager}</div>
-<aside class="aside reveal"><div class="panel"><div class="letter-big hebrew" aria-hidden="true">{gem(s['seq'])}</div><div class="facts small" style="margin-top:14px"><div><span>Date</span><b>{date}</b></div><div><span>Hebrew date</span><b>{s['hebrew']} 5787</b></div><div><span>Sequence</span><b>{s['seq']} of 385</b></div><div><span>Word in Gold</span><b>{e(s['focus'])}</b></div><div><span>Supporting texts</span><b>{e(s['supporting'])}</b></div></div></div>
+<aside class="aside reveal"><div class="panel"><div class="letter-big hebrew" aria-hidden="true">{gem(s['seq'])}</div><div class="facts small" style="margin-top:14px"><div><span>Date</span><b>{date}</b></div><div><span>Hebrew date</span><b>{s['hebrew']} 5787</b></div><div><span>Sequence</span><b>{s['seq']} of 385</b></div><div><span>Word in Gold</span><b>{e(s['focus'])}</b></div>{f'<div><span>Supporting texts</span><b>{e(s["supporting"])}</b></div>' if s.get('supporting') else ''}</div></div>
 {share_box(s['title'], r + 'teachings/' + s['slug'] + '/')}
 <a class="button wa" href="{LINKS['shabbat']}" target="_blank" rel="noopener">{I['whatsapp']} Join Shabbat Service</a></aside></div></section>'''
-    page(f"teachings/{s['slug']}/", f"{s['title']} · Shabbat {s['n']}", f"{s['title']} — Shabbat service {s['n']} of 13, {s['date']}. {s['focus']}.", body, 'teachings',
-         dict({'@type': 'Article', 'headline': s['title'], 'description': f"{s['kicker']}. {s['focus']}.", 'datePublished': s['iso'], 'inLanguage': 'en',
+    page(f"teachings/{s['slug']}/", f"{s['title']} · Shabbat {s['n']}", f"{s['title']} — Shabbat service {s['n']} of {s['total']}, {s['date']}. {s['focus']}.", body, 'teachings',
+         dict({'@type': 'Article', 'headline': s['title'], 'description': f"{s.get('kicker') or s['title']}. {s['focus']}.", 'datePublished': s['iso'], 'inLanguage': 'en',
                'image': SITE_URL + 'assets/og-image.png', 'about': 'Jesus Christ', 'keywords': f"Shabbat, {s['title']}, {s['focus']}, Believers Country, CMI",
                'author': {'@type': 'Organization', 'name': 'Country Ministries International', 'url': SITE_URL},
                'publisher': {'@type': 'Organization', 'name': 'Country Ministries International', 'logo': {'@type': 'ImageObject', 'url': SITE_URL + 'assets/favicon-512.png'}},
@@ -1217,8 +1258,9 @@ def main():
          {'@type': 'PodcastSeries', 'name': '2 Minutes Podcast', 'description': 'Short original messages from Believers Country, one for each day.', 'url': SITE_URL + 'listen/2-minutes/', 'inLanguage': 'en',
           'image': SITE_URL + 'assets/og-image.png', 'author': {'@type': 'Organization', 'name': 'Country Ministries International'}})
     for i, ep in enumerate(EPISODES): episode_page(ep, i)
-    page('teachings/', 'Shabbat teachings', 'Celebrating the Son — thirteen Shabbat teachings for the first quarter of 5787.', teachings, 'teachings')
-    for i, s in enumerate(SERVICES): teaching_page(s, i)
+    page('teachings/', 'Shabbat teachings', 'Celebrating the Son — Shabbat teachings for 5787. Thirteen Sabbaths under the Tav, and seventeen under the Shin.', teachings, 'teachings',
+         extra_head='<style>@media (min-width:821px){.arc-bar.arc-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>')
+    for i, s in enumerate(PAGED): teaching_page(s, i)
     page('spiritual-intent/', 'Spiritual Intent', 'Scripture read in the light of Christ: the Money Under God collection and The Business of the Believer.', spiritual, 'spiritual-intent')
     page('spiritual-intent/books/', 'Money Under God', 'Four books on wealth, receiving, debt, investment and enjoyment, examined through Scripture.', books, 'spiritual-intent')
     page('year-5787/', 'The Year 5787', 'The Hebrew year 5787 — Tav, Shin, Pe, Zayin: the year of the crowned mouth. Four movements, thirteen months, today’s sequence.', year, 'year')
