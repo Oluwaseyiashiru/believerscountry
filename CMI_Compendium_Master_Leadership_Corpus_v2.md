@@ -1,4 +1,4 @@
-# CMI MASTER LEADERSHIP CORPUS — VERSION 2.1
+# CMI MASTER LEADERSHIP CORPUS — VERSION 2.2
 
 COUNTRY MINISTRY INTERNATIONAL  ·  BELIEVERS COUNTRY
 COUNTRY MINISTRY INTERNATIONAL
@@ -287,6 +287,7 @@ Ephesians 2:4–10 — made alive, raised and seated with Christ, then created i
 Colossians 3:1–4 — raised-with-Christ identity becomes a command concerning mind and conduct.
 This is the CMI order: accomplished reality first, trained expression second. We do not perform in order to become citizens; citizens are trained to live in a manner consistent with the life they have received.
 PART V — THE HOLY SPIRIT, MINISTERING TO THE LORD & SUMMONS
+Begin here: God has spoken in His Son (Hebrews 1:1–2), and the Spirit makes the Son known. He does not speak from Himself; He speaks what He hears, glorifies the Son, and takes what belongs to the Son and declares it to us (John 16:13–14). Every section below rests on this. It is also why the Summons Test in section 12.2 asks about Christ first.
 10. THE HOLY SPIRIT IS GOD AND PERSON
 CMI rejects language that reduces the Holy Spirit to power, atmosphere, electricity, “anointing” as a substance, or a tool operated by gifted people. Scripture gives Him personal agency: He speaks (Acts 13:2), wills (1 Corinthians 12:11), teaches and reminds (John 14:26), can be grieved (Ephesians 4:30), searches (1 Corinthians 2:10), intercedes (Romans 8:26–27) and appoints overseers (Acts 20:28). Acts 5:3–4 places lying to the Holy Spirit in direct relation to lying to God.
 10.1 His Mission is Christ-Centred
@@ -352,6 +353,8 @@ CMI uses Ministering to the Lord to correct a prayer culture dominated by beggin
 1 Corinthians 14:2 says the one speaking in a tongue speaks not to people but to God; verse 4 says that person edifies himself. Paul can say, “I will pray with the spirit and I will pray with the mind also” (14:15), while also insisting that public congregational speech be intelligible and ordered (14:26–33, 39–40). CMI therefore makes room for tongues as Godward prayer while refusing to use private edification as permission for public disorder.
 12. THE PROTOCOL OF SUMMONS
 Summons is CMI house language for a specific divine instruction, burden, direction, warning, deployment or word received under the government of Scripture and the Holy Spirit. The term is deliberately stronger than “impression” because it carries response. A summons is not information to admire; it calls the citizen to obedience.
+Mark 3:13–14 — read this first. Jesus goes up the mountain and calls to Himself those He wants, and they come to Him. He appoints twelve to be with Him, and then to be sent out to preach. The first direction of a summons is towards Him; the work comes after.
+Acts 13:2 — the same Greek verb, proskaleomai (to call to oneself), stands behind “the work to which I have called them.” The pattern holds: called to Him, then sent by Him. It is an ordinary verb that people also use when they call one another, so the pattern rests on these passages and not on the word alone.
 12.1 Scriptural Patterns Behind the Term
 Acts 13:2–4 — the Spirit names persons and work; the community fasts, prays, lays hands and sends.
 Acts 8:26–29 — an angel gives Philip a direction and the Spirit tells him to join the chariot; revelation becomes movement.
@@ -421,9 +424,15 @@ The streams are not four competing ministries. They are four expressions of one 
 13.1 Perat — Believers Country
 Believers Country is where doctrine becomes peoplehood. Its task is not merely to host weekly meetings but to form a recognizable citizenship culture: worship, teaching, communion, common responsibility, households, welfare, work and public witness.
 Structure: Regional Strata → Local Embassies → Domestic Strata. The local embassy is not a franchise outlet. It is a governed local expression of the same message, life and civic order.
+The discipleship path: Follow Me (Matthew 4:19–20; Mark 1:17). Citizens are formed in this order:
+1. Come behind Him. To follow is to take our place in His track, not to invent a path ahead of Him.
+2. Let Him make you. “I will make you” is His promise and His work. Becoming is the result of His making, not a condition of His calling.
+3. Go. Those He makes, He sends to people: “fishers of men.”
+Do not reverse the order. A person is not sent in order to earn a place with Him.
 13.2 Gihon — School of Scriptures
 The School exists because a movement that cannot reproduce its reasoning will eventually reproduce only its slogans. Its mandate is to teach leaders how conclusions are reached, not merely what conclusions to repeat. Luke 24, Acts 17:11 and 2 Timothy 2:15 establish the culture: Scripture opened around Christ, claims examined, workers trained to handle the word accurately.
 Its curriculum therefore includes Christology, New Creation identity, the Holy Spirit, biblical languages and word studies, sacred time, CMI terminology, leadership formation and the responsible use of Hebrew-calendar/gematria frameworks.
+Every School of Scriptures word study carries a line headed “How sure is this?” It tells the leader whether the point is settled (the text and the standard lexicons agree), likely (good evidence, though other readings are possible) or disputed (careful scholars differ). Each study gives its reason in a sentence. A disputed point may be taught as disputed; it may not carry a doctrine.
 13.3 Pishon — Commonwealth
 The current public designation is Commonwealth. Earlier editions called this stream Country Commonwealth; its scriptural and operational purpose is unchanged.
 Acts 2:44–47 and Acts 4:32–35 describe a community in which possession does not become indifference to need. The texts do not erase stewardship or private agency; they destroy the right to watch a brother or sister lack basic provision while resources sit unused. 2 Corinthians 8–9 adds voluntary generosity, proportionality, equality of burden and cheerful giving.
@@ -789,6 +798,49 @@ No leader is considered formed merely because the leader can repeat CMI terminol
 
 19.1 The Weaponization Test
 Before a leader completes this corpus, the leader should be able to teach the central message without notes, locate the principal confirmation texts, answer the ten objections above, conduct a Shabbat assembly, distinguish a summons from an impulse, explain the four streams, and train another citizen to do the same. The goal is not argumentative aggression. The goal is doctrinal readiness: the ability to carry the message intact under pressure.
+19.2 The Leaders’ Plan: Seven Stages of Building a Country
+Unless the Lord builds the house, the builders labour in vain (Psalm 127:1). The people already exist in Christ (1 Peter 2:9; Revelation 5:9), so leaders build from that reality and not towards it. By country we mean a people who live under Jesus the King, not control of a state (John 18:36). The order is a house plan and not a sequence Scripture commands; the later stages do not replace the earlier ones.
+	Stage
+	What is Built
+	Scripture
+	First Step
+
+	1. Altar
+	A people who attend to God
+	Exodus 19:5–6
+	One fixed weekly time before the Lord
+
+	2. Company
+	A few faithful people
+	2 Timothy 2:2
+	Name three people to pour into
+
+	3. Culture
+	A shared way of living
+	Deuteronomy 6:7
+	The same daily page, together
+
+	4. Structure
+	Shared load, clear roles
+	Exodus 18:21
+	Give away one job completely
+
+	5. Work
+	Skill and service that solve problems
+	Genesis 41:33–36
+	One useful thing for one neighbour
+
+	6. Gates
+	A voice in public life
+	Jeremiah 29:7
+	One open forum on one local matter
+
+	7. Generations
+	Work that outlives us
+	Psalm 78:4–7
+	Write it down and hand it over
+
+
 20. CMI CORE DECLARATION
 Yeshua is Salvation. His life is our life, His finished work is our standing, His Spirit is our indwelling witness and power, and His present Lordship is the government under which we live. We are believers — citizens formed in Christ, taught by Scripture, joined in commonwealth and sent into the nations. We live Eternal Life in Abundance: Zoe received in the Son, Perisson expressed through a life yielded to Him. We minister to the Lord, we test what we hear, we obey the summons we can establish, we carry one river through four streams, and we order our time so that rest, word, communion, service and mission remain visible. We are marked before we are armed, formed before we speak, and restrained before we wield an edge. Christ is the centre. Scripture is the witness. The Spirit glorifies the Son. The Son honours the Father. The Country belongs to the Father.
 20.1 PUBLIC IDENTITY AND SCRIPTURE FOUNDATION
@@ -821,13 +873,16 @@ APPENDIX A — PRIMARY SCRIPTURE INDEX BY DOCTRINE
 	John 1:4; 5:24–26; 10:10,28; 17:3; 1 John 5:11–12; 2 Cor. 5:17; Gal. 2:20
 
 	Holy Spirit
-	John 14:16–17,26; 15:26; 16:7–15; Acts 1:8; 2:32–36; 5:3–4; 13:2; Rom. 8:9–27; 1 Cor. 2:10; 12:3–13; Eph. 1:13–14; 4:30; 5:18
+	Heb. 1:1–2; John 14:16–17,26; 15:26; 16:7–15; Acts 1:8; 2:32–36; 5:3–4; 13:2; Rom. 8:9–27; 1 Cor. 2:10; 12:3–13; Eph. 1:13–14; 4:30; 5:18
 
 	Ministering / Summons
-	Acts 8:26–29; 10:19–20; 13:1–4; 16:6–10; 20:22–24; 1 Cor. 14; 1 Thess. 5:19–22; 1 Tim. 1:18
+	Mark 3:13–14; Acts 8:26–29; 10:19–20; 13:1–4; 16:6–10; 20:22–24; 1 Cor. 14; 1 Thess. 5:19–22; 1 Tim. 1:18
 
 	Four streams
 	Gen. 2:10–14; Acts 2:42–47; 4:32–35; 13:1–4; 2 Cor. 8–9; Rev. 22:1–2
+
+	Discipleship path / Leaders’ plan
+	Matt. 4:19–20; Mark 1:17; Ps. 127:1; Ex. 18:21; 19:5–6; Deut. 6:7; 2 Tim. 2:2; Gen. 41:33–36; Jer. 29:7; Ps. 78:4–7
 
 	Sacred time / Shabbat
 	Gen. 1:1–2:3; Lev. 23; Mark 2:27–28; Col. 2:16–17; Heb. 4:1–11
@@ -849,7 +904,7 @@ APPENDIX C — DOCUMENT CONTROL
 	Leadership Training Edition — Master Corpus
 
 	Version
-	2.1
+	2.2
 
 	Status
 	Foundational corpus; executive summary to be produced separately
@@ -874,3 +929,14 @@ Date — 17 October 2026.
 APPENDIX E — VERSION 2.1 APPROVED AMENDMENT REGISTER
 Date — 18 October 2026.
 1. Section 20, CMI Core Declaration: the closing confession now reads "Christ is the centre. Scripture is the witness. The Spirit glorifies the Son. The Son honours the Father. The Country belongs to the Father." The added sentence "The Son honours the Father" completes the Father–Son–Spirit order of the approved public identity (section 2.3), and "The Country belongs to the Father" replaces "The Country belongs to the King." No other content was changed.
+
+APPENDIX F — VERSION 2.2 APPROVED AMENDMENT REGISTER
+Date — 23 December 2026.
+1. Part V: added an opening statement from Hebrews 1:1–2 and John 16:13–14.
+2. Section 12: Mark 3:13–14 and Acts 13:2 now open the teaching on summons.
+3. Section 13.1: added Follow Me as the discipleship path.
+4. Section 13.2: every School of Scriptures word study now carries a “How sure is this?” line.
+5. Section 19.2: added the seven stages of building a country as the leaders’ plan.
+6. Appendix A: added the matching references.
+7. The September 2026 Compendium in Google Drive is replaced by this corpus. Its use of 2 Peter 1:19 for summons is corrected there: that phrase refers to the prophetic Scriptures.
+No other content was changed.
