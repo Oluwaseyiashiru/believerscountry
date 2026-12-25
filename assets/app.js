@@ -125,7 +125,7 @@
   /* ---------------- reveal, glow, ripple ---------------- */
   const targets = $$('.reveal,.reveal-stagger');
   if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0 }); // any higher and a block taller than the screen never appears
     targets.forEach(t => io.observe(t));
   } else targets.forEach(t => t.classList.add('in'));
   $$('.card').forEach(c => {
