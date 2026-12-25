@@ -32,7 +32,9 @@ LOGO = json.loads((ROOT / 'tools/logo_parts.json').read_text())
 SERVICES = json.loads((ROOT / 'content/shabbat-services-5787-q1.json').read_text())
 _Q2 = json.loads((ROOT / 'content/shabbat-services-5787-q2.json').read_text())
 for _s in SERVICES: _s['q'] = 1; _s['total'] = 13
-for _s in _Q2: _s['q'] = 2; _s['total'] = 17
+for _s in _Q2:
+    _s['q'] = 2; _s['total'] = 17
+    _s['message'] = (ROOT / f"content/shabbat-services-5787-q2/{_s['slug']}.html").read_text()
 SERVICES = SERVICES + _Q2
 e = html.escape
 
@@ -59,8 +61,11 @@ for s in SERVICES:
         s['seconds'] = int(round(d)); s['label'] = hms(d)
         s['path'] = f"teachings/{s['slug']}/"; s['word'] = s['title']
     s['iso'] = dt.datetime.strptime(s['date'], '%d %B %Y').date().isoformat()
+    # A teaching is "latest" only once its service has ended: 8 to 10 AM WAT (app.js uses the same hour).
+    s['ends'] = s['iso'] + 'T10:00:00+01:00'
+    s['held'] = dt.datetime.fromisoformat(s['ends']) <= NOW
 
-PAGED = [x for x in SERVICES if x.get('audio') or (x['q'] == 1 and x.get('school'))]
+PAGED = [x for x in SERVICES if x.get('audio') or x.get('school') or x.get('message')]
 
 EPISODES = [
     dict(slug='follow-me-part-6', title='Follow Me (Part 6)', date='2026-12-26', seconds=117, label='1:57',
@@ -650,8 +655,8 @@ LAND = '''<div class="land" aria-hidden="true"><svg viewBox="0 0 1440 220" prese
 # ------------------------------------------------------------------ HOME
 def home(r):
     ep = episode_for(SACRED)
-    latest = [s for s in SERVICES if s['iso'] <= SACRED.isoformat()]
-    upcoming = [s for s in SERVICES if s['iso'] > SACRED.isoformat()]
+    latest = [s for s in SERVICES if s['held']]
+    upcoming = [s for s in SERVICES if not s['held']]
     feat = (latest[-1:] + upcoming[:4]) if latest else upcoming[:5]
     if len(feat) < 5: feat = SERVICES[-5:]
     enc = ''.join(f'''<article class="card enc"><div class="icon-letter hebrew" aria-hidden="true">{x['letter']}</div>
@@ -951,7 +956,7 @@ def episode_page(ep, idx):
           'publisher': {'@type': 'Organization', 'name': 'Country Ministries International'}})
 
 # ------------------------------------------------------------------ TEACHINGS
-def latest_teaching(r, shared):
+def latest_teaching(r, shared, attrs=''):
     if not shared:
         return ''
     s = shared[-1]
@@ -966,14 +971,17 @@ def latest_teaching(r, shared):
                 f'{player(r, p, feature=True)}</div>')
     else:
         side = ''
-    return f'''<section class="section tight latest-teach" style="padding-top:0" id="latest"><div class="container"><div class="lt-card reveal">
+    return f'''<section class="section tight latest-teach" style="padding-top:0"{attrs}><div class="container"><div class="lt-card reveal">
 <div class="lt-text"><div class="lt-tag"><span class="pulse-dot"></span>Latest teaching</div>
 <div class="kicker">Shabbat {s['n']} of {s['total']} · {date}</div><h2>{e(s['title'])}</h2><p class="focus">{e(s['focus'])}</p>{f'<p class="muted">{e(s["kicker"])}</p>' if s.get('kicker') else ''}
 <div class="lt-actions">{read}<a class="chip" href="#all">Follow the whole series ↓</a></div></div>{side}</div></div></section>'''
 
 def teachings(r):
     due = [s for s in SERVICES if s['iso'] <= SACRED.isoformat()]
-    latest = [s for s in due if s in PAGED]
+    held = [s for s in SERVICES if s['held']]; coming = SERVICES[len(held):len(held) + 1]
+    # The next teaching is already on the page, hidden, so the switch happens at the hour and not at the next build.
+    latest = latest_teaching(r, held, f' data-until="{coming[0]["ends"]}"' if coming else '')
+    if coming: latest += latest_teaching(r, held + coming, f' data-from="{coming[0]["ends"]}" hidden')
     cur = due[-1] if due else SERVICES[0]
     feat = cur['n'] if cur['q'] == 1 else None
     q1 = [s for s in SERVICES if s['q'] == 1]; q2 = [s for s in SERVICES if s['q'] == 2]
@@ -992,11 +1000,11 @@ def teachings(r):
     arc2_html = ''.join(f'<div class="{"now" if on2(lo, hi) else ""}"><b>Shabbat {a}</b><span><i>{b}</i>{c}</span>{"<em class=now-pill>Now</em>" if on2(lo, hi) else ""}</div>'
                         for (a, b, c), (lo, hi) in zip(arc2, arc2_n))
     strip = ''
-    if cur['q'] == 2 and cur not in PAGED:
+    if cur['q'] == 2 and not cur['held']:
         when = 'opens this Sabbath' if cur['n'] == '1' else 'this Sabbath'
-        strip = (f'<section class="section tight" style="padding-top:0"><div class="container"><div class="panel reveal" style="padding:clamp(20px,3vw,30px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><div style="min-width:min(100%,260px)"><div class="kicker">Second quarter · Shin · {when}</div>'
+        strip = (f'<section class="section tight" style="padding-top:0" data-until="{cur["ends"]}"><div class="container"><div class="panel reveal" style="padding:clamp(20px,3vw,30px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><div style="min-width:min(100%,260px)"><div class="kicker">Second quarter · Shin · {when}</div>'
                  f'<h3 style="margin:8px 0 6px">{e(cur["title"])}</h3><p class="muted" style="margin:0">{e(cur["focus"])} · {dt.date.fromisoformat(cur["iso"]).strftime("%A, %-d %B %Y")} · {cur["hebrew"]} · Sequence {cur["seq"]}</p></div>'
-                 f'<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="button gold" href="{r}encounters/shabbat-service/">Join this Sabbath {I["arrow"]}</a><a class="chip" href="#q2">See the quarter ↓</a></div></div></div></section>')
+                 f'<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="button gold" href="{r}teachings/{cur["slug"]}/">Open the teaching {I["arrow"]}</a><a class="button ghost" href="{r}encounters/shabbat-service/">Join this Sabbath</a><a class="chip" href="#q2">See the quarter ↓</a></div></div></div></section>')
     q1state = 'complete' if cur['q'] == 2 else 'now running'
     q2state = 'now running' if cur['q'] == 2 else 'opens 12 December'
     qjs = ('<script>(function(){var q=document.getElementById("teach-q");if(!q)return;var g=[].slice.call(document.querySelectorAll("[data-qgroup]")),h=[].slice.call(document.querySelectorAll("[data-qgroup-head]"));'
@@ -1004,7 +1012,7 @@ def teachings(r):
            'function later(){setTimeout(sync,0)}q.addEventListener("input",later);[].slice.call(document.querySelectorAll("[data-filter]")).forEach(function(c){c.addEventListener("click",later)});later()})();</script>')
     return page_hero(r, [(None, 'Teachings')], 'Shabbat teachings · 5787', 'Celebrating <em>the Son.</em>',
                      'Thirty Sabbaths across two quarters of 5787. The first moved under the Tav — the sign, the seal and the mark of ownership — through the person and work of Christ Jesus. The second moves under the Shin, the fire: the communion of the Holy Spirit, who forms us in the Son and brings us to the Father.') + f'''
-{latest_teaching(r, latest)}
+{latest}
 {strip}
 <section class="section tight" style="padding-top:0"><div class="container"><div class="eyebrow">First quarter · Tav · {q1state}</div><div class="arc-bar reveal-stagger">{arc_html}</div><div class="eyebrow" style="margin-top:38px">Second quarter · Shin · {q2state}</div><div class="arc-bar arc-4 reveal-stagger">{arc2_html}</div></div></section>
 <section class="section tight" id="all"><div class="container">
@@ -1012,7 +1020,7 @@ def teachings(r):
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All 30</button><button class="chip" type="button" data-filter="shared" aria-pressed="false">Shared</button><button class="chip" type="button" data-filter="upcoming" aria-pressed="false">Coming</button><a class="chip" href="#q1">Tav · Q1</a><a class="chip" href="#q2">Shin · Q2</a></div>
 <div class="section-head reveal" id="q1" data-qgroup-head style="margin-bottom:30px"><div><div class="eyebrow">First quarter · Tav · {q1state}</div><h2>The Son, Sabbath by <em>Sabbath.</em></h2><p class="lead">Thirteen Sabbaths, 1 Tishrei to 25 Kislev · Sequences 1–90. Every one of them is here to read and to hear.</p></div></div>
 <div class="teach-grid reveal-stagger" data-qgroup>{cards1}</div>
-<div class="section-head reveal" id="q2" data-qgroup-head style="margin-bottom:30px"><div><div class="eyebrow">Second quarter · Shin · {q2state}</div><h2>The communion of the <em>Holy Spirit.</em></h2><p class="lead">Seventeen Sabbaths, 2 Tevet to 25 Adar II · Sequences 91–208. Brought to the Father, formed by the Spirit, living in the Son — Ephesians 2:18. Each teaching opens here after its Sabbath has been kept.</p></div></div>
+<div class="section-head reveal" id="q2" data-qgroup-head style="margin-bottom:30px"><div><div class="eyebrow">Second quarter · Shin · {q2state}</div><h2>The communion of the <em>Holy Spirit.</em></h2><p class="lead">Seventeen Sabbaths, 2 Tevet to 25 Adar II · Sequences 91–208. Brought to the Father, formed by the Spirit, living in the Son — Ephesians 2:18. Every one is open to read and share now; each recording is added after its Sabbath has been kept.</p></div></div>
 <div class="teach-grid reveal-stagger" data-qgroup>{cards2}</div><p class="empty" data-empty hidden>No teaching matches that search.</p></div></section>
 {qjs}
 {shabbat_audio(r)}
@@ -1022,12 +1030,15 @@ def teaching_page(s, idx):
     def body(r):
         prev = PAGED[idx - 1] if idx > 0 else None
         nxt = PAGED[idx + 1] if idx + 1 < len(PAGED) else None
-        full = bool(s.get('school'))
+        full = bool(s.get('school')); msg = s.get('message')
         school = ''.join(f'<h3><span class="rn">{x["n"]}.</span>{e(x["title"])}</h3><p>{e(x["text"])}</p>' for x in s['school']) if full else ''
         theme = ''.join(f'<p>{e(p)}</p>' for p in s['theme']) if full else ''
         pager = '<div class="pager">' + (f'<a class="card" href="{r}teachings/{prev["slug"]}/"><div class="kicker">← Shabbat {prev["n"]}{" · Q" + str(prev["q"])}</div><h3>{e(prev["title"])}</h3></a>' if prev else '<span></span>') + (f'<a class="card next" href="{r}teachings/{nxt["slug"]}/"><div class="kicker">Shabbat {nxt["n"]}{" · Q" + str(nxt["q"])} →</div><h3>{e(nxt["title"])}</h3></a>' if nxt else '<span></span>') + '</div>'
         date = dt.date.fromisoformat(s['iso']).strftime('%A, %-d %B %Y')
-        if full:
+        if msg:
+            body_text = (share_box(s['title'], r + 'teachings/' + s['slug'] + '/', label='Share this Shabbat', cls='button gold')
+                         + msg + '<p class="muted small">Scripture quotations: NASB 1995. Greek text: SBL Greek New Testament.</p>')
+        elif full:
             body_text = (f'''<p class="pull">{e(s['implication'])}</p>
 <h2 id="theme">The <em>theme.</em></h2>{theme}
 <h2 id="school">The School of <em>Scriptures.</em></h2>{school}
@@ -1036,7 +1047,7 @@ def teaching_page(s, idx):
         else:
             body_text = (f'<p class="pull">{e(s["focus"])}</p><p>This is the full Shabbat service, as it was kept. The written teaching for this Sabbath will follow; until then, listen above and read the Word in Gold alongside it.</p>')
         return page_hero(r, [('teachings/', 'Teachings'), (None, f"Shabbat {s['n']}")], f"Shabbat service {s['n']} of {s['total']} · {s['hebrew']} 5787 · Sequence {s['seq']}", e(s['title']), e(s.get('kicker') or s['focus']),
-                         ([('#listen', 'Listen')] if s.get('audio') else []) + ([('#theme', 'The theme'), ('#school', 'School of Scriptures'), ('#table', 'The Table'), ('#summons', 'The summons')] if full else []), side=False) + f'''
+                         ([('#listen', 'Listen')] if s.get('audio') else []) + ([('#theme', 'The theme'), ('#school', 'School of Scriptures'), ('#table', 'The Table'), ('#summons', 'The summons')] if full else [('#governing-text', 'Governing text'), ('#the-table', 'The Table'), ('#response', 'Response'), ('#the-summons-for-the-new-week', 'The summons')] if msg else []), side=False) + f'''
 <section class="section tight" style="padding-top:0"><div class="container article">
 <div class="prose reveal">
 {svc_player(r, s)}

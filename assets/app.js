@@ -317,15 +317,16 @@
   }));
 
   /* ---------------- teachings: status & filters ---------------- */
+  $$('[data-from]').forEach(el => { el.hidden = Date.now() < Date.parse(el.dataset.from); });
+  $$('[data-until]').forEach(el => { el.hidden = Date.now() >= Date.parse(el.dataset.until); });
   const svcCards = $$('[data-svc-date]');
   if (svcCards.length) {
-    // A Shabbat service belongs to its Saturday; once Saturday's sacred day has begun it is "this Shabbat".
-    const t = today.day;
-    const past = svcCards.filter(c => Date.parse(c.dataset.svcDate + 'T00:00:00Z') <= t);
-    const future = svcCards.filter(c => Date.parse(c.dataset.svcDate + 'T00:00:00Z') > t);
+    // Once Saturday's sacred day has begun it is "this Shabbat"; it becomes "latest" only when the service ends, 10 AM WAT (build_site.py uses the same hour).
+    const held = c => Date.parse(c.dataset.svcDate + 'T10:00:00+01:00') <= Date.now();
+    const past = svcCards.filter(held), future = svcCards.filter(c => !held(c));
     svcCards.forEach(c => { const b = $('[data-status]', c); if (!b) return; b.className = 'badge'; b.textContent = 'Shared'; c.dataset.state = 'past'; });
     const latest = past[past.length - 1]; if (latest) { const b = $('[data-status]', latest); b.className = 'badge latest'; b.textContent = 'Latest teaching'; latest.dataset.state = 'latest'; }
-    future.forEach((c, i) => { const b = $('[data-status]', c); b.className = 'badge' + (i ? '' : ' next'); b.textContent = i ? 'Coming' : 'This coming Shabbat'; c.dataset.state = 'upcoming'; });
+    future.forEach((c, i) => { const b = $('[data-status]', c); b.className = 'badge' + (i ? '' : ' next'); b.textContent = i ? 'Coming' : Date.parse(c.dataset.svcDate + 'T00:00:00Z') <= today.day ? 'This Shabbat' : 'This coming Shabbat'; c.dataset.state = 'upcoming'; });
   }
   const search = $('[data-teach-search]');
   if (search) {
