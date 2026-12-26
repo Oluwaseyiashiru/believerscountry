@@ -31,7 +31,9 @@ GIVING = dict(name='Country Ministries International', bank='Guaranty Trust Bank
 LOGO = json.loads((ROOT / 'tools/logo_parts.json').read_text())
 SERVICES = json.loads((ROOT / 'content/shabbat-services-5787-q1.json').read_text())
 _Q2 = json.loads((ROOT / 'content/shabbat-services-5787-q2.json').read_text())
-for _s in SERVICES: _s['q'] = 1; _s['total'] = 13
+for _s in SERVICES:
+    _s['q'] = 1; _s['total'] = 13
+    _s['message'] = (ROOT / f"content/shabbat-services-5787-q1/{re.sub(r'[^a-z0-9]+', '-', _s['title'].lower()).strip('-')}.html").read_text()
 for _s in _Q2:
     _s['q'] = 2; _s['total'] = 17
     _s['message'] = (ROOT / f"content/shabbat-services-5787-q2/{_s['slug']}.html").read_text()
@@ -745,7 +747,7 @@ def cmi_page(r):
 {'<span class="badge latest here-badge">You are here</span>' if s_['slug'] == 'believers-country' else ''}<span class="more textlink">Explore <span class="arr">→</span></span></article>''' for i, s_ in enumerate(STREAMS))
     work = [('encounters/', 'Weekly encounters', 'School of Scriptures, Ministering to the LORD and Shabbat Service, every week.', I['cal']),
             ('listen/2-minutes/', 'The 2 Minutes app', 'A new word every evening at 6 PM. Listen, subscribe, and share the app.', I['headphones']),
-            ('teachings/', 'Shabbat teachings', 'Thirteen Sabbaths celebrating the Son, to read or listen to in full.', I['book']),
+            ('teachings/', 'Shabbat teachings', 'Thirteen Sabbaths celebrating the Son, to read or listen to.', I['book']),
             ('spiritual-intent/', 'Spiritual Intent', 'Books for careful, Christ-centred study, starting with Money Under God.', I['book'])]
     w = ''.join(f'<article class="card"><span class="sub-ico" aria-hidden="true">{ic}</span><h3 style="margin-top:16px"><a class="card-link" href="{r}{h}">{t}</a></h3><p>{d}</p><span class="more textlink">Open <span class="arr">→</span></span></article>' for h, t, d, ic in work)
     hero = f'''<section class="page-hero with-aside"><div class="container hero-split"><div class="reveal">{crumbs(r, [(None, 'Country Ministries International')])}
@@ -1030,7 +1032,7 @@ def teaching_page(s, idx):
     def body(r):
         prev = PAGED[idx - 1] if idx > 0 else None
         nxt = PAGED[idx + 1] if idx + 1 < len(PAGED) else None
-        full = bool(s.get('school')); msg = s.get('message')
+        msg = s.get('message'); full = bool(s.get('school')) and not msg  # the short form replaces the manuscript text
         school = ''.join(f'<h3><span class="rn">{x["n"]}.</span>{e(x["title"])}</h3><p>{e(x["text"])}</p>' for x in s['school']) if full else ''
         theme = ''.join(f'<p>{e(p)}</p>' for p in s['theme']) if full else ''
         pager = '<div class="pager">' + (f'<a class="card" href="{r}teachings/{prev["slug"]}/"><div class="kicker">← Shabbat {prev["n"]}{" · Q" + str(prev["q"])}</div><h3>{e(prev["title"])}</h3></a>' if prev else '<span></span>') + (f'<a class="card next" href="{r}teachings/{nxt["slug"]}/"><div class="kicker">Shabbat {nxt["n"]}{" · Q" + str(nxt["q"])} →</div><h3>{e(nxt["title"])}</h3></a>' if nxt else '<span></span>') + '</div>'
