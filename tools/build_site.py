@@ -1047,7 +1047,7 @@ def teaching_page(s, idx):
         else:
             body_text = (f'<p class="pull">{e(s["focus"])}</p><p>This is the full Shabbat service, as it was kept. The written teaching for this Sabbath will follow; until then, listen above and read the Word in Gold alongside it.</p>')
         return page_hero(r, [('teachings/', 'Teachings'), (None, f"Shabbat {s['n']}")], f"Shabbat service {s['n']} of {s['total']} · {s['hebrew']} 5787 · Sequence {s['seq']}", e(s['title']), e(s.get('kicker') or s['focus']),
-                         ([('#listen', 'Listen')] if s.get('audio') else []) + ([('#theme', 'The theme'), ('#school', 'School of Scriptures'), ('#table', 'The Table'), ('#summons', 'The summons')] if full else [('#governing-text', 'Governing text'), ('#the-table', 'The Table'), ('#response', 'Response'), ('#the-summons-for-the-new-week', 'The summons')] if msg else []), side=False) + f'''
+                         ([('#listen', 'Listen')] if s.get('audio') else []) + ([('#theme', 'The theme'), ('#school', 'School of Scriptures'), ('#table', 'The Table'), ('#summons', 'The summons')] if full else [('#the-message-in-short', 'The message'), ('#what-to-hold', 'What to hold'), ('#the-word', 'The word'), ('#this-week', 'This week')] if msg else []), side=False) + f'''
 <section class="section tight" style="padding-top:0"><div class="container article">
 <div class="prose reveal">
 {svc_player(r, s)}
