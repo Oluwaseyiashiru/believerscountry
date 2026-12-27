@@ -1,4 +1,4 @@
-# CMI MASTER LEADERSHIP CORPUS — VERSION 2.2
+# CMI MASTER LEADERSHIP CORPUS — VERSION 2.3
 
 COUNTRY MINISTRY INTERNATIONAL  ·  BELIEVERS COUNTRY
 COUNTRY MINISTRY INTERNATIONAL
@@ -18,8 +18,8 @@ A conclusion without its scriptural route is incomplete. A doctrine without its 
 
 
 How to Read This Corpus
-Scripture is primary. House language exists to make scriptural realities operational; it must never become a substitute for the text.
-Christ is the interpretive centre. The Law, Prophets, Writings, Gospels, Epistles and Revelation are read as one witness whose centre and fulfilment is Yeshua.
+Christ is first, and the Scriptures tell of Him. He is the centre of the story (Luke 24:27; John 5:39). The story is not about our pain, our needs or our success; these are real, and they find their place in Him. The Law, Prophets, Writings, Gospels, Epistles and Revelation are read as one witness whose centre and fulfilment is Yeshua.
+Scripture is the witness by which every claim about Christ is tested. House language exists to make scriptural realities operational; it must never become a substitute for the text.
 The New Creation controls citizen doctrine. Earlier revelation is not discarded; it is read through the accomplished work, resurrection, enthronement and present ministry of Christ.
 Hebrew letters, numerical patterns and calendar structures are used as a devotional and interpretive framework. They are not an independent source of revelation and do not outrank explicit Scripture.
 Every leader must distinguish doctrine, house terminology and operational convention. Doctrine requires scriptural warrant; terminology serves doctrine; operational conventions may change without changing doctrine.
@@ -214,6 +214,20 @@ CMI therefore reads Scripture in an order: text, Christ, accomplishment, New Cre
 Not every sentence spoken during Yeshua’s earthly ministry is addressed to the same audience or covenantal situation. He speaks to disciples, crowds, Pharisees, rulers, individuals under Torah, and opponents testing Him. CMI therefore refuses to turn every controversy statement into an undifferentiated rule for New Creation citizens. Audience, covenantal location and purpose matter. The Epistles are especially important because they explain the consequences of the cross, resurrection, ascension and gift of the Spirit after those events have occurred.
 	THE RULE
 The Epistles do not replace Yeshua; they are the apostolic explanation of what Yeshua accomplished. Revelation does not introduce another Christ; it unveils the crucified Lamb as the enthroned Lord. The canon remains one witness, centred in one Person.
+4.3 Christ, the Fulfilment of God’s Legal Structure
+God’s legal structure, the law, the priesthood, the sacrifices and the covenant, was given as a platform to be gathered up and fulfilled in Christ. Every part of it stands only to the degree that Christ governs it, even in the world to come.
+Matthew 5:17 — He did not come to destroy the Law or the Prophets but to fulfil them.
+Romans 10:4 — Christ is the end of the law for righteousness to everyone who believes. The Greek word, telos, can mean both goal and finish.
+1 Corinthians 9:21 — Paul is not without law to God, but under the law to Christ. Fulfilment does not mean the absence of commands.
+Galatians 6:15 — neither circumcision nor uncircumcision avails anything, but a new creature. This is the point of the whole structure.
+Hebrews 2:10 — God is bringing many sons to glory. The aim was sons, and not trial and error or undue punishment. Hebrews 12:6 still speaks of a Father who trains His children; Romans 8:1 says that there is no condemnation for those in Christ.
+	THE FULFILMENT TEST
+If a demand cannot be replaced by the work Christ did, or by what He now expects of us, it is legalism, and it works against what He did. Ask of every demand: has Christ already fulfilled this, or does He expect it of us now?
+4.4 The World to Come
+Christ governs the world to come, so it shows what belongs to His full reign and what does not. There will be no more death, sorrow, crying or pain (Revelation 21:4). Sickness has no place there. CMI therefore looks at sickness now from the backdrop of that world, prays for the sick with confidence, and receives healing as a foretaste.
+Hebrews 2:8 — all things are put under Him, but we do not yet see all things put under Him.
+Romans 8:23 — those who have the firstfruits of the Spirit still wait for the redemption of the body.
+Guardrail: Sickness has no place in His reign, and a sick person has a full place in Him. Do not say that Christ is not established in someone because that person is ill, do not call a person’s sickness the Father’s correction, and never suggest delaying or stopping medical care.
 
 
 5. ETERNAL SALVATION AND CONTINUOUS BELIEVING
@@ -860,6 +874,9 @@ APPENDIX A — PRIMARY SCRIPTURE INDEX BY DOCTRINE
 	Christ across Scripture
 	Luke 24:25–27, 44–47; John 5:39–40; Acts 3:18–24; 8:30–35; 17:2–3; 2 Cor. 1:20; Col. 2:16–17; Heb. 10:1; Rev. 19:10
 
+	Fulfilment of the law / World to come
+	Matt. 5:17; Rom. 8:1,23; 10:4; 1 Cor. 9:21; Gal. 6:15; Heb. 2:8,10; 12:6; Rev. 21:4
+
 	Continuous believing / assurance
 	John 5:24; 10:27–30; 15:4–6; Rom. 8:31–39; Col. 1:21–23; Heb. 3:6,14; 7:24–25; 10:10–14; 1 Pet. 1:3–5; 1 John 2:24–25
 
@@ -904,7 +921,7 @@ APPENDIX C — DOCUMENT CONTROL
 	Leadership Training Edition — Master Corpus
 
 	Version
-	2.2
+	2.3
 
 	Status
 	Foundational corpus; executive summary to be produced separately
@@ -939,4 +956,12 @@ Date — 23 December 2026.
 5. Section 19.2: added the seven stages of building a country as the leaders’ plan.
 6. Appendix A: added the matching references.
 7. The September 2026 Compendium in Google Drive is replaced by this corpus. Its use of 2 Peter 1:19 for summons is corrected there: that phrase refers to the prophetic Scriptures.
+No other content was changed.
+
+APPENDIX G — VERSION 2.3 APPROVED AMENDMENT REGISTER
+Date — 27 December 2026.
+1. How to Read This Corpus: the first two statements now begin with Christ. Christ is first, and the Scriptures tell of Him. The statement on Scripture and house language is kept, and follows.
+2. Section 4.3: added Christ as the fulfilment of God’s legal structure, with the Fulfilment Test.
+3. Section 4.4: added the world to come, with its guardrail on sickness.
+4. Appendix A: added the matching references.
 No other content was changed.
